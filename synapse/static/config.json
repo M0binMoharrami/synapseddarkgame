@@ -1,0 +1,114 @@
+{
+  "_help": "Edit this file and refresh the page. Keys starting with an underscore are ignored. Any key you delete falls back to a built-in default.",
+
+  "brand": {
+    "name": "PlatiNeo"
+  },
+
+  "defaultLanguage": "auto",
+  "languageSwitcher": true,
+
+  "theme": {
+    "_mode": "auto follows the visitor's device; use dark or light to force one",
+    "mode": "auto",
+    "accentA": "#c084fc",
+    "accentB": "#f472b6"
+  },
+
+  "showStatusPill": true,
+
+  "links": {
+    "clients": "https://matrix.org/ecosystem/clients/",
+    "website": "",
+    "support": ""
+  },
+
+  "refreshSeconds": 0,
+  "maxNotifications": 3,
+
+  "text": {
+    "en": {
+      "pageTitle": "{name} is running",
+      "status": "Server online",
+      "tagline": "Your private chat server is up and ready for messages.",
+      "connectTitle": "Connect in three steps",
+      "addressPlaceholder": "this address",
+      "steps": [
+        "Open a Matrix chat app, such as [[any client from this list]].",
+        "Choose **Sign in**, then **Edit** or **Change server**, and enter the address above.",
+        "Sign in with your account, or create one if registration is open."
+      ],
+      "websiteLink": "Manage your subscription",
+      "supportLink": "Get support",
+      "footer": "Built on the open Matrix protocol.",
+      "dismiss": "Dismiss",
+      "switchTo": "فارسی"
+    },
+    "fa": {
+      "pageTitle": "{name} فعال است",
+      "status": "سرور آنلاین است",
+      "tagline": "سرور چت خصوصی شما آماده‌ی دریافت و ارسال پیام است.",
+      "connectTitle": "در سه مرحله متصل شوید",
+      "addressPlaceholder": "این آدرس",
+      "steps": [
+        "یک برنامه‌ی چت ماتریکس باز کنید، مثلاً [[یکی از برنامه‌های این فهرست]].",
+        "گزینه‌ی **ورود** و سپس **ویرایش** یا **تغییر سرور** را انتخاب کنید و آدرس بالا را وارد کنید.",
+        "با حساب خود وارد شوید، یا اگر ثبت‌نام باز است، حساب جدید بسازید."
+      ],
+      "websiteLink": "مدیریت اشتراک",
+      "supportLink": "پشتیبانی",
+      "footer": "ساخته‌شده بر پایه‌ی پروتکل باز ماتریکس.",
+      "dismiss": "بستن",
+      "switchTo": "English"
+    }
+  },
+
+  "notifications": [
+    {
+      "_help": "type: info, success, warning or danger. Dates are optional (ISO format). Set enabled to false to hide without deleting. Set dismissible to false to keep it on screen.",
+      "id": "welcome",
+      "enabled": false,
+      "type": "info",
+      "dismissible": true,
+      "startsAt": "",
+      "endsAt": "",
+      "title": { "en": "Welcome", "fa": "خوش آمدید" },
+      "text": {
+        "en": "This is a sample notice. Edit or remove it in config.json.",
+        "fa": "این یک اعلان نمونه است. آن را در config.json ویرایش یا حذف کنید."
+      },
+      "link": {
+        "url": "",
+        "text": { "en": "Learn more", "fa": "اطلاعات بیشتر" }
+      }
+    },
+    {
+      "id": "maintenance-example",
+      "enabled": false,
+      "type": "warning",
+      "dismissible": true,
+      "startsAt": "",
+      "endsAt": "",
+      "title": { "en": "Scheduled maintenance", "fa": "تعمیر و نگهداری برنامه‌ریزی‌شده" },
+      "text": {
+        "en": "The server will be briefly unavailable tonight.",
+        "fa": "سرور امشب برای مدت کوتاهی در دسترس نخواهد بود."
+      }
+    },
+    {
+      "id": "subscription-example",
+      "enabled": true,
+      "type": "danger",
+      "dismissible": false,
+      "title": { "en": "Subscription required", "fa": "نیاز به اشتراک" },
+      "text": {
+        "en": "Sign-in needs an active subscription.",
+        "fa": "برای ورود به اشتراک فعال نیاز دارید."
+      },
+      "link": {
+        "url": "https://example.com/subscribe",
+        "text": { "en": "Subscribe", "fa": "خرید اشتراک" }
+      }
+    }
+  ]
+}

@@ -422,7 +422,7 @@ class UserRestServletV2(UserRestServletV2Get):
                     raise SynapseError(
                         HTTPStatus.CONFLICT, "External id is already in use."
                     )
-
+                
             if "avatar_url" in body:
                 await self.profile_handler.dispatch_set_profile_field(
                     target_user=target_user,

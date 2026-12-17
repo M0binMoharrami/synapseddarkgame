@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,10 +18,14 @@
       --accent-b: #f472b6;
       --ok: #4ade80;
       --code-bg: rgba(0, 0, 0, 0.35);
+      --n-info: #60a5fa;
+      --n-success: #4ade80;
+      --n-warning: #fbbf24;
+      --n-danger: #f87171;
     }
 
     @media (prefers-color-scheme: light) {
-      :root {
+      :root:not([data-theme="dark"]) {
         --bg: #faf8ff;
         --bg-glow-a: rgba(168, 85, 247, 0.16);
         --bg-glow-b: rgba(236, 72, 153, 0.12);
@@ -33,7 +37,29 @@
         --accent-b: #db2777;
         --ok: #16a34a;
         --code-bg: rgba(40, 20, 80, 0.07);
+        --n-info: #2563eb;
+        --n-success: #16a34a;
+        --n-warning: #b45309;
+        --n-danger: #dc2626;
       }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #faf8ff;
+      --bg-glow-a: rgba(168, 85, 247, 0.16);
+      --bg-glow-b: rgba(236, 72, 153, 0.12);
+      --surface: rgba(255, 255, 255, 0.75);
+      --surface-border: rgba(40, 20, 80, 0.12);
+      --text: #1b1530;
+      --text-muted: #61597a;
+      --accent-a: #7c3aed;
+      --accent-b: #db2777;
+      --ok: #16a34a;
+      --code-bg: rgba(40, 20, 80, 0.07);
+      --n-info: #2563eb;
+      --n-success: #16a34a;
+      --n-warning: #b45309;
+      --n-danger: #dc2626;
     }
 
     * { box-sizing: border-box; }
@@ -47,9 +73,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 48px 16px;
+      padding: 72px 16px 48px;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--text);
       background:
         radial-gradient(60rem 40rem at 15% -10%, var(--bg-glow-a), transparent 60%),
@@ -57,11 +83,35 @@
         var(--bg);
     }
 
+    :lang(fa) body,
+    html:lang(fa) body {
+      font-family: "Vazirmatn", "IRANSansX", "IRANSans", Tahoma, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.85;
+    }
+
     main {
       width: 100%;
       max-width: 40rem;
       text-align: center;
     }
+
+    .lang-switch {
+      position: fixed;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      padding: 0.4rem 0.95rem;
+      border: 1px solid var(--surface-border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-switch:hover { border-color: var(--accent-a); }
+    .lang-switch[hidden] { display: none; }
 
     .status {
       display: inline-flex;
@@ -76,12 +126,13 @@
       backdrop-filter: blur(8px);
     }
 
+    .status[hidden] { display: none; }
+
     .dot {
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 50%;
       background: var(--ok);
-      box-shadow: 0 0 0 0 var(--ok);
       animation: pulse 2.2s ease-out infinite;
     }
 
@@ -96,7 +147,7 @@
       font-size: clamp(2.6rem, 9vw, 4.2rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.15;
       background: linear-gradient(100deg, var(--accent-a), var(--accent-b));
       -webkit-background-clip: text;
       background-clip: text;
@@ -104,13 +155,69 @@
     }
 
     .tagline {
-      margin: 0 0 2.2rem;
+      margin: 0 0 1.8rem;
       font-size: 1.1rem;
       color: var(--text-muted);
     }
 
+    .notices {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      text-align: start;
+    }
+
+    .notices:empty { display: none; }
+
+    .notice {
+      --n: var(--n-info);
+      position: relative;
+      padding: 0.9rem 2.8rem 0.9rem 1.1rem;
+      border: 1px solid color-mix(in srgb, var(--n) 35%, transparent);
+      border-inline-start: 4px solid var(--n);
+      border-radius: 0.8rem;
+      background: color-mix(in srgb, var(--n) 10%, var(--surface));
+      backdrop-filter: blur(8px);
+    }
+
+    [dir="rtl"] .notice { padding: 0.9rem 1.1rem 0.9rem 2.8rem; }
+
+    .notice[data-type="success"] { --n: var(--n-success); }
+    .notice[data-type="warning"] { --n: var(--n-warning); }
+    .notice[data-type="danger"]  { --n: var(--n-danger); }
+
+    .notice.no-dismiss { padding-inline-end: 1.1rem; }
+
+    .notice-title {
+      display: block;
+      font-weight: 700;
+      color: var(--n);
+    }
+
+    .notice-body { font-size: 0.95rem; }
+
+    .notice-link { margin-inline-start: 0.4rem; white-space: nowrap; }
+
+    .notice-close {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.55rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .notice-close:hover { background: var(--code-bg); color: var(--text); }
+
     .card {
-      text-align: left;
+      text-align: start;
       padding: 1.5rem;
       border: 1px solid var(--surface-border);
       border-radius: 1.1rem;
@@ -127,8 +234,12 @@
       color: var(--text-muted);
     }
 
+    :lang(fa) .card h2 { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+
     .address {
       display: block;
+      direction: ltr;
+      text-align: left;
       margin-bottom: 1.4rem;
       padding: 0.75rem 1rem;
       border-radius: 0.65rem;
@@ -139,6 +250,8 @@
       user-select: all;
     }
 
+    .address.placeholder { direction: inherit; text-align: start; font-family: inherit; color: var(--text-muted); }
+
     ol {
       margin: 0;
       padding: 0;
@@ -148,10 +261,9 @@
 
     li {
       position: relative;
-      padding-left: 2.4rem;
+      padding-inline-start: 2.4rem;
       margin-bottom: 0.9rem;
       counter-increment: step;
-      color: var(--text);
     }
 
     li:last-child { margin-bottom: 0; }
@@ -159,8 +271,8 @@
     li::before {
       content: counter(step);
       position: absolute;
-      left: 0;
-      top: 0.1rem;
+      inset-inline-start: 0;
+      top: 0.2rem;
       width: 1.55rem;
       height: 1.55rem;
       border-radius: 50%;
@@ -168,9 +280,12 @@
       place-items: center;
       font-size: 0.8rem;
       font-weight: 700;
+      line-height: 1;
       color: #fff;
       background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
     }
+
+    :lang(fa) li::before { content: counter(step, persian); }
 
     a {
       color: var(--accent-a);
@@ -180,14 +295,25 @@
 
     a:hover { color: var(--accent-b); }
 
-    a:focus-visible {
+    a:focus-visible, button:focus-visible {
       outline: 2px solid var(--accent-b);
       outline-offset: 3px;
       border-radius: 4px;
     }
 
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .quick-links:empty { display: none; }
+
     footer {
-      margin-top: 2.2rem;
+      margin-top: 1.6rem;
       font-size: 0.8rem;
       color: var(--text-muted);
     }
@@ -198,34 +324,296 @@
   </style>
 </head>
 <body>
-  <main>
-    <div class="status"><span class="dot" aria-hidden="true"></span> Server online</div>
+  <button class="lang-switch" id="lang-switch" type="button" hidden>فارسی</button>
 
-    <h1>PlatiNeo</h1>
-    <p class="tagline">Your private chat server is up and ready for messages.</p>
+  <main>
+    <div class="status" id="status"><span class="dot" aria-hidden="true"></span> <span id="status-text">Server online</span></div>
+
+    <h1 id="brand">PlatiNeo</h1>
+    <p class="tagline" id="tagline">Your private chat server is up and ready for messages.</p>
+
+    <div class="notices" id="notices" role="region" aria-live="polite"></div>
 
     <section class="card" aria-labelledby="connect-title">
       <h2 id="connect-title">Connect in three steps</h2>
 
-      <code class="address" id="address">this address</code>
+      <code class="address placeholder" id="address">this address</code>
 
-      <ol>
+      <ol id="steps">
         <li>Open a Matrix chat app, such as <a href="https://matrix.org/ecosystem/clients/" target="_blank" rel="noopener noreferrer">any client from this list</a>.</li>
         <li>Choose <strong>Sign in</strong>, then <strong>Edit</strong> or <strong>Change server</strong>, and enter the address above.</li>
         <li>Sign in with your account, or create one if registration is open.</li>
       </ol>
     </section>
 
-    <footer>Built on the open Matrix protocol.</footer>
+    <div class="quick-links" id="quick-links"></div>
+
+    <footer id="footer">Built on the open Matrix protocol.</footer>
   </main>
 
   <script>
-    // Shows the address people should type into their chat app; the page still reads fine without it.
+    // Renders the page from config.json. Built-in English defaults keep it working if the file is missing.
     (function () {
-      var el = document.getElementById('address');
-      if (el && window.location && window.location.origin) {
-        el.textContent = window.location.origin;
+      'use strict';
+
+      var SUPPORTED = ['en', 'fa'];
+
+      var DEFAULTS = {
+        brand: { name: 'PlatiNeo' },
+        defaultLanguage: 'auto',
+        languageSwitcher: true,
+        theme: { mode: 'auto', accentA: '', accentB: '' },
+        showStatusPill: true,
+        links: { clients: 'https://matrix.org/ecosystem/clients/', website: '', support: '' },
+        refreshSeconds: 0,
+        maxNotifications: 3,
+        text: {
+          en: {
+            pageTitle: '{name} is running',
+            status: 'Server online',
+            tagline: 'Your private chat server is up and ready for messages.',
+            connectTitle: 'Connect in three steps',
+            addressPlaceholder: 'this address',
+            steps: [
+              'Open a Matrix chat app, such as [[any client from this list]].',
+              'Choose **Sign in**, then **Edit** or **Change server**, and enter the address above.',
+              'Sign in with your account, or create one if registration is open.'
+            ],
+            websiteLink: 'Manage your subscription',
+            supportLink: 'Get support',
+            footer: 'Built on the open Matrix protocol.',
+            dismiss: 'Dismiss',
+            switchTo: 'فارسی'
+          }
+        },
+        notifications: []
+      };
+
+      var cfg = DEFAULTS;
+      var lang = 'en';
+      var timer = null;
+
+      function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
+
+      function merge(base, over) {
+        var out = {}, k;
+        for (k in base) { if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k]; }
+        if (!isObj(over)) return out;
+        for (k in over) {
+          if (!Object.prototype.hasOwnProperty.call(over, k) || k.charAt(0) === '_') continue;
+          out[k] = (isObj(base[k]) && isObj(over[k])) ? merge(base[k], over[k]) : over[k];
+        }
+        return out;
       }
+
+      function store(key, value) {
+        try {
+          if (value === undefined) return window.localStorage.getItem(key);
+          window.localStorage.setItem(key, value);
+        } catch (e) { /* storage can be blocked; the page works without it */ }
+        return null;
+      }
+
+      function pickLanguage() {
+        var saved = store('lang');
+        if (cfg.languageSwitcher && saved && SUPPORTED.indexOf(saved) >= 0) return saved;
+        if (SUPPORTED.indexOf(cfg.defaultLanguage) >= 0) return cfg.defaultLanguage;
+        var nav = String(navigator.language || 'en').toLowerCase();
+        return nav.indexOf('fa') === 0 ? 'fa' : 'en';
+      }
+
+      // Text for the current language, falling back to English for anything missing.
+      function t(key) {
+        var own = cfg.text[lang] && cfg.text[lang][key];
+        var fallback = cfg.text.en && cfg.text.en[key];
+        return own !== undefined ? own : fallback;
+      }
+
+      function localized(obj) {
+        if (typeof obj === 'string') return obj;
+        if (!isObj(obj)) return '';
+        return obj[lang] || obj.en || '';
+      }
+
+      function fill(str) { return String(str).replace(/\{name\}/g, cfg.brand.name); }
+
+      function safeUrl(url) { return /^https?:\/\//i.test(String(url || '')) ? String(url) : ''; }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function externalLink(url, text) {
+        var a = el('a', '', text);
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+      }
+
+      // Supports **bold** and [[link text]] (pointing at links.clients) without ever using innerHTML.
+      function renderRich(container, source) {
+        var bold = false;
+        String(source).split('**').forEach(function (chunk) {
+          var parts = chunk.split(/\[\[|\]\]/);
+          parts.forEach(function (part, i) {
+            if (!part) return;
+            var isLink = i % 2 === 1;
+            var node;
+            if (isLink && safeUrl(cfg.links.clients)) node = externalLink(safeUrl(cfg.links.clients), part);
+            else node = document.createTextNode(part);
+            if (bold) { var s = el('strong'); s.appendChild(node); node = s; }
+            container.appendChild(node);
+          });
+          bold = !bold;
+        });
+      }
+
+      function applyTheme() {
+        var root = document.documentElement;
+        var mode = cfg.theme.mode;
+        if (mode === 'dark' || mode === 'light') root.setAttribute('data-theme', mode);
+        else root.removeAttribute('data-theme');
+        ['accentA', 'accentB'].forEach(function (key, i) {
+          var value = cfg.theme[key];
+          var prop = i === 0 ? '--accent-a' : '--accent-b';
+          if (/^#[0-9a-fA-F]{3,8}$/.test(String(value || ''))) root.style.setProperty(prop, value);
+          else root.style.removeProperty(prop);
+        });
+      }
+
+      function isActive(n, now) {
+        if (!isObj(n) || n.enabled === false) return false;
+        var start = n.startsAt ? Date.parse(n.startsAt) : NaN;
+        var end = n.endsAt ? Date.parse(n.endsAt) : NaN;
+        if (!isNaN(start) && now < start) return false;
+        if (!isNaN(end) && now > end) return false;
+        return true;
+      }
+
+      function renderNotifications() {
+        var box = document.getElementById('notices');
+        box.textContent = '';
+        var now = Date.now();
+        var shown = 0;
+        (Array.isArray(cfg.notifications) ? cfg.notifications : []).forEach(function (n) {
+          if (shown >= cfg.maxNotifications || !isActive(n, now)) return;
+          var id = String(n.id || '');
+          var dismissible = n.dismissible !== false;
+          if (dismissible && id && store('dismissed:' + id) === '1') return;
+
+          var type = ['info', 'success', 'warning', 'danger'].indexOf(n.type) >= 0 ? n.type : 'info';
+          var card = el('div', 'notice' + (dismissible ? '' : ' no-dismiss'));
+          card.setAttribute('data-type', type);
+          card.setAttribute('role', type === 'danger' || type === 'warning' ? 'alert' : 'status');
+
+          var title = localized(n.title);
+          if (title) card.appendChild(el('span', 'notice-title', title));
+
+          var body = el('span', 'notice-body', localized(n.text));
+          card.appendChild(body);
+
+          var url = n.link ? safeUrl(n.link.url) : '';
+          if (url) {
+            var link = externalLink(url, localized(n.link.text) || url);
+            link.className = 'notice-link';
+            card.appendChild(link);
+          }
+
+          if (dismissible) {
+            var close = el('button', 'notice-close', '×');
+            close.type = 'button';
+            close.setAttribute('aria-label', t('dismiss'));
+            close.addEventListener('click', function () {
+              if (id) store('dismissed:' + id, '1');
+              if (card.parentNode) card.parentNode.removeChild(card);
+            });
+            card.appendChild(close);
+          }
+
+          box.appendChild(card);
+          shown += 1;
+        });
+      }
+
+      function renderQuickLinks() {
+        var box = document.getElementById('quick-links');
+        box.textContent = '';
+        var website = safeUrl(cfg.links.website);
+        var support = safeUrl(cfg.links.support);
+        if (website) box.appendChild(externalLink(website, t('websiteLink')));
+        if (support) box.appendChild(externalLink(support, t('supportLink')));
+      }
+
+      function render() {
+        var root = document.documentElement;
+        root.lang = lang;
+        root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        applyTheme();
+
+        document.title = fill(t('pageTitle'));
+        document.getElementById('brand').textContent = cfg.brand.name;
+        document.getElementById('status').hidden = !cfg.showStatusPill;
+        document.getElementById('status-text').textContent = t('status');
+        document.getElementById('tagline').textContent = t('tagline');
+        document.getElementById('connect-title').textContent = t('connectTitle');
+        document.getElementById('footer').textContent = t('footer');
+
+        var address = document.getElementById('address');
+        if (window.location && window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'file:') {
+          address.textContent = window.location.origin;
+          address.className = 'address';
+        } else {
+          address.textContent = t('addressPlaceholder');
+          address.className = 'address placeholder';
+        }
+
+        var steps = document.getElementById('steps');
+        steps.textContent = '';
+        (t('steps') || []).forEach(function (step) {
+          var li = el('li');
+          renderRich(li, step);
+          steps.appendChild(li);
+        });
+
+        var sw = document.getElementById('lang-switch');
+        sw.hidden = !cfg.languageSwitcher;
+        sw.textContent = t('switchTo');
+        sw.lang = lang === 'fa' ? 'en' : 'fa';
+
+        renderNotifications();
+        renderQuickLinks();
+      }
+
+      function schedule() {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+        var seconds = Number(cfg.refreshSeconds);
+        if (seconds >= 10) timer = window.setInterval(load, seconds * 1000);
+      }
+
+      function load() {
+        fetch('config.json', { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error('config ' + res.status); return res.json(); })
+          .then(function (data) { cfg = merge(DEFAULTS, data); })
+          .catch(function () { cfg = DEFAULTS; })
+          .then(function () {
+            if (!timer && Number(cfg.refreshSeconds) >= 10) schedule();
+            lang = pickLanguage();
+            render();
+          });
+      }
+
+      document.getElementById('lang-switch').addEventListener('click', function () {
+        lang = lang === 'fa' ? 'en' : 'fa';
+        store('lang', lang);
+        render();
+      });
+
+      load();
     })();
   </script>
 </body>
